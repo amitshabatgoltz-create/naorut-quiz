@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>העז לדעת! הנאורות – סרטון וחידון</title>
+<meta name="claude:search" content="סרטון תלת־ממד אנכי שבו שדרן בסטודיו מספר את סיפור תקופת הנאורות, ואחריו חידון קולי. הצופה רואה את הסרטון ואז עונה על שאלות על הסרטון או על שאלות למבחן לפי עמודי הספר, ומקבל משוב, אחוז מוכנות וסיכום טעויות. נראה כמו תוכנית טלוויזיה מצוירת בסגנון קוביות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1f55;--deep:#0a1440;--ink:#fff;--gold:#ffd23f;--red:#e2412f;--green:#21a35a;--card:#17296b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--red);text-align:center;padding:14px 16px 12px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;font-weight:500}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:20px}
+.stage{display:grid;justify-items:center;gap:12px}
+.vid{position:relative;width:min(100%,420px);aspect-ratio:9/16;background:#000;border:4px solid var(--gold);border-radius:18px;overflow:hidden}
+.vid video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+video:fullscreen{object-fit:contain!important;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{min-height:48px;padding:10px 20px;border-radius:14px;border:0;background:var(--gold);color:#10194a;font-weight:700;font-size:17px}
+.btn.alt{background:#fff;color:#10194a}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
+#quiz{display:none}
+#quiz.on{display:grid;gap:18px;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}
+.host{position:relative;width:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:4px solid var(--gold);background:#0b1846}
+.host video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+#cheer{opacity:0}
+.host.yay #cheer{opacity:1}
+.panel{background:var(--card);border-radius:18px;padding:20px;border:2px solid #ffffff22}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+.pill{background:var(--deep);border:2px solid var(--gold);border-radius:99px;padding:4px 14px;color:var(--gold);font-size:15px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.dots i{width:22px;height:22px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff44}
+.dots i.cur{border-color:var(--gold);background:#ffd23f55}
+.dots i.ok{background:var(--green);border-color:var(--green)}
+.dots i.bad{background:var(--red);border-color:var(--red)}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.2;margin:6px 0 16px}
+.ref{color:var(--gold);font-size:15px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;min-height:56px;padding:12px 16px;border-radius:14px;border:3px solid transparent;background:#fff;color:#10194a;font-weight:700;font-size:18px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{background:var(--green);color:#fff}
+.opt.bad{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:28px;margin-top:12px;font-weight:700}
+.fb small{display:block;font-weight:500;color:#dfe6ff}
+.modes{display:grid;gap:12px}
+.mode{text-align:start;padding:16px 18px;border-radius:16px;border:0;background:#fff;color:#10194a}
+.mode b{display:block;font-size:21px}
+.mode span{font-size:15px;color:#3b4a80}
+.mode.exam{background:var(--gold)}
+.big{font-size:clamp(52px,10vw,80px);font-weight:800;color:var(--gold);line-height:1}
+.review{display:grid;gap:10px;margin-top:14px}
+.review div{background:var(--deep);border-radius:12px;padding:10px 14px;border-inline-start:5px solid var(--red)}
+.review div.good{border-color:var(--green)}
+.review small{display:block;color:#c8d2ff}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.note{font-size:14px;color:#c8d2ff;text-align:center}
+@media(max-width:720px){#quiz.on{grid-template-columns:1fr}.host{width:min(100%,220px);justify-self:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>העז לדעת!</h1>
+<p>הסיפור של תקופת הנאורות – בתלת־ממד, ואחריו חידון</p>
+</header>
+<main>
+<section class="stage" id="stage">
+<div class="vid"><video id="film" src="video.mp4" controls playsinline preload="metadata"></video></div>
+<div class="bar">
+<button class="btn" id="skip">כבר צפיתי – ישר לשאלות</button>
+<button class="btn ghost" id="snd">🔊 קול: פועל</button>
+<button class="btn ghost" id="full">⛶ מסך מלא</button>
+</div>
+<p class="note">כ־10 דקות, 8 פרקים. החומר לפי הספר, עמודים 21–29.</p>
+</section>
+
+<section id="quiz">
+<div class="host" id="host">
+<video id="talk" src="talk.mp4" muted loop playsinline preload="auto"></video>
+<video id="cheer" src="cheer.mp4" muted loop playsinline preload="auto"></video>
+</div>
+<div class="panel" id="panel"></div>
+</section>
+</main>
+<canvas id="fx"></canvas>
+
+<script>
+{
+const DATA = {"vid":[{"q":"באיזו מאה מתחילה תקופת הנאורות?","a":"במאה ה-18","o":["במאה ה-15","במאה ה-20","במאה ה-12"]},{"q":"מה עשה הפילוסוף ברחוב החשוך?","a":"הדליק נר","o":["צעק לעזרה","ברח הביתה","קרא לשומר"]},{"q":"מה מסמל האור של הנר?","a":"את התבונה – השכל וההיגיון","o":["את המלך","את הכנסייה","את הכסף"]},{"q":"האיש שבר מראה ונבהל. מה שאל אותו הפילוסוף?","a":"איפה ההוכחה?","o":["כמה עלתה המראה?","למה לא נזהרת?","מי מכר לך אותה?"]},{"q":"מה יוצא מבית הדפוס בסרטון?","a":"ספרים ועיתונים בעותקים רבים","o":["מטבעות זהב","מכתבים של המלך","כרזות של הכנסייה"]},{"q":"מה עשו האנשים בבית הקפה?","a":"קראו חדשות והתווכחו על המדינה והחברה","o":["שיחקו קלפים","התפללו","מכרו ספרים"]},{"q":"בבית של מי התקיים הסלון?","a":"בביתה של אישה אמידה","o":["בארמון המלך","בכנסייה","בבית הדפוס"]},{"q":"למה השווה השדרן את הסלון?","a":"לקבוצת וואטסאפ, רק פנים אל פנים","o":["לבית ספר","לשוק","למשחק כדורגל"]},{"q":"מה כתב קאנט ליד הנר?","a":"מאמר בשם: מהי נאורות?","o":["מכתב למלך","ספר חוקים","עיתון יומי"]},{"q":"לפי קאנט, מה חסר לאדם שנמצא בקטינות?","a":"אומץ","o":["שכל","כסף","ספרים"]},{"q":"מה היה כתוב על הכרזה הגדולה?","a":"העז לדעת!","o":["יחי המלך!","שקט בבקשה!","רב מכר!"]},{"q":"התלמיד בכיתה יכול לפתור לבד, אבל מעתיק מחבר. איך זה נקרא?","a":"קטינות","o":["סובלנות","קדמה","צנזורה"]},{"q":"למי דימו הפילוסופים את אלוהים?","a":"לשען שבנה שעון ולא מתערב","o":["למלך על כס","לשופט","לרופא"]},{"q":"שלושה אנשים מדתות שונות עמדו יחד ברחוב. מה הרעיון?","a":"סובלנות דתית","o":["מלך אבסולוטי","צנזורה","הפרדת רשויות"]},{"q":"לאן עבר וולטר כדי לכתוב בחופשיות?","a":"לגור ליד ז'נבה","o":["לפריז","ללונדון","לליסבון"]},{"q":"מה הוכיח וולטר בפרשת ז'ן קלה?","a":"שקלה היה חף מפשע","o":["שקלה היה אשם","שהשופט צדק","שקלה ברח"]},{"q":"מה כתב וולטר אחרי רעידת האדמה בליסבון?","a":"שהאסון אינו עונש","o":["שזה עונש על חטאים","שצריך לבנות כנסייה","שהמלך אשם"]},{"q":"מי היו העורכים של האנציקלופדיה?","a":"דידרו וד'אלמבר","o":["וולטר וקאנט","לוק ומונטסקייה","לואי ה-14 וּוולטר"]},{"q":"איזו חותמת הוטבעה על האנציקלופדיה בסרטון?","a":"צנזורה","o":["רב מכר","חף מפשע","העז לדעת"]},{"q":"איך נקרא הארמון של לואי ה-14?","a":"ורסאי","o":["ז'נבה","טולוז","ליסבון"]},{"q":"אילו זכויות היו כתובות על המגילה של ג'ון לוק?","a":"חיים, חירות וקניין","o":["אוכל, בית ובגדים","כסף, כבוד ושלטון","דת, שפה ומשפחה"]},{"q":"המלך לקח אדמה מהאיכר בלי הסכמה. מה אומר לוק?","a":"מותר להתנגד לו","o":["צריך לשתוק","צריך לשלם למלך","צריך לעזוב את המדינה"]},{"q":"לכמה רשויות חילק מונטסקייה את השלטון?","a":"שלוש","o":["שתיים","ארבע","חמש"]},{"q":"איזו רשות קובעת את החוקים?","a":"הרשות המחוקקת","o":["הרשות המבצעת","הרשות השופטת","הכנסייה"]},{"q":"מי היא הרשות המבצעת בישראל?","a":"הממשלה","o":["הכנסת","בתי המשפט","העירייה"]},{"q":"נכון או לא נכון: המלך האבסולוטי היה חייב דין וחשבון לעם.","a":"לא נכון","o":["נכון"]},{"q":"נכון או לא נכון: למרות הצנזורה, האנציקלופדיה הפכה לרב מכר.","a":"נכון","o":["לא נכון"]},{"q":"נכון או לא נכון: הנאורות דרשה להגביל את כוחו של המלך.","a":"נכון","o":["לא נכון"]},{"q":"מה הופיע קודם בסרטון?","a":"קאנט כותב את המאמר","o":["מונטסקייה מחלק את השלטון","וולטר עובר לז'נבה","לואי ה-14 יושב על הכס"]}],"exam":[{"p":"21–22","q":"מה הכינוי העברי הנוסף לתקופת הנאורות?","a":"תקופת ההשכלה","o":["תקופת הרנסנס","תקופת הרפורמציה","תקופת התחייה"],"x":"בעברית קוראים לה גם תקופת ההשכלה."},{"p":"21–22","q":"לפי הוגי הנאורות, לפי מה צריך לשפוט כל עניין?","a":"לפי השכל וההיגיון","o":["לפי כתבי הקודש","לפי החלטת המלך","לפי המסורת"],"x":"לא להאמין רק כי מישהו חשוב אמר, אלא לבדוק עם השכל."},{"p":"21–22","q":"מה הייתה העיר החשובה ביותר לנאורות?","a":"פריז","o":["לונדון","ברלין","רומא"],"x":"המרכז החשוב היה צרפת, ובעיקר פריז."},{"p":"22","q":"באיזו שנה כתב קאנט את המאמר על הנאורות?","a":"1784","o":["1648","1755","1789"],"x":"קאנט, פילוסוף גרמני, כתב את המאמר ב-1784."},{"p":"22","q":"לפי קאנט, מה גורם למצב של קטינות?","a":"חוסר אומץ להשתמש בשכל","o":["חוסר שכל","עוני","איסור של הכנסייה"],"x":"האדם עצמו אשם בקטינות שלו: חסר לו אומץ, לא שכל."},{"p":"22","q":"מהי הסיסמה של הנאורות לפי קאנט?","a":"העז לדעת!","o":["חירות, שוויון, אחווה","ידע הוא כוח","המדינה זה אני"],"x":"אזור אומץ להשתמש בשכלך שלך."},{"p":"22–23","q":"מהו סלון בתקופת הנאורות?","a":"מפגש בביתה של אישה אמידה, לדיון ביצירות ובענייני השעה","o":["חנות ספרים","בית ספר של הכנסייה","אולם המשפטים של המלך"],"x":"בסלונים קראו יצירות ודנו בענייני השעה."},{"p":"22–23","q":"מה הייתה דעת הקהל בתקופת הנאורות?","a":"מה שהאנשים המשכילים חושבים, לפי השכל","o":["דעתו של כל הציבור","החלטות הכנסייה","תוצאות בחירות"],"x":"אז זו לא הייתה דעה של כולם, רק של אנשים משכילים."},{"p":"22–23","q":"איך התפשטו רעיונות הנאורות?","a":"בספרים, עיתונים, בתי קפה וסלונים","o":["רק בדרשות בכנסייה","בצווים של המלך","רק בבתי ספר"],"x":"ספרים ועיתונים בעותקים רבים, ומפגשים בבתי קפה ובסלונים."},{"p":"23–24","q":"מהו רעיון הקדמה?","a":"האנושות מתפתחת, והעתיד יהיה טוב יותר מהעבר","o":["צריך לחזור לימי הביניים","העולם לא משתנה","רק המלך יכול לשפר את החיים"],"x":"האמונה שבעזרת השכל העתיד יהיה טוב יותר."},{"p":"23–24","q":"מה מבטא הספר רובינזון קרוזו מרוח הנאורות?","a":"אדם ששורד בזכות התבונה שלו","o":["אדם שגורלו בידי המלך","חשיבות הציות לכנסייה","הצורך במסעות צלב"],"x":"רובינזון היה לבד על אי, ושרד בזכות השכל שלו."},{"p":"25","q":"למי דימו הוגי הנאורות את אלוהים?","a":"לשען שבנה שעון ואינו מתערב בו","o":["לשופט שמעניש","למלך","לרועה"],"x":"השען בונה שעון והוא עובד לבד. כך אלוהים ברא את העולם ולא מתערב."},{"p":"25","q":"מה פירוש סובלנות דתית?","a":"אסור לכפות אמונה או להעניש אדם בגלל אמונתו","o":["כולם חייבים להיות נוצרים","צריך לסגור את הכנסיות","רק המלך קובע את הדת"],"x":"כי אי אפשר לקבוע איזו דת טובה יותר."},{"p":"25–26","q":"מי היה האישיות הבולטת במאבק לסובלנות דתית בצרפת?","a":"וולטר","o":["קאנט","ג'ון לוק","מונטסקייה"],"x":"וולטר ביקר את הכנסייה בחריפות, ונלחם שלא יענישו אנשים בגלל הדת שלהם."},{"p":"25–26","q":"במה עסקה פרשת ז'ן קלה?","a":"פרוטסטנטי שהוצא להורג באשמת שווא, ווולטר הוכיח את חפותו","o":["מלחמה בין צרפת לפרוסיה","הדפסת האנציקלופדיה","רעידת האדמה בליסבון"],"x":"ב-1765 בית המשפט טיהר את שמו."},{"p":"26","q":"איך הגיב וולטר לרעידת האדמה בליסבון?","a":"טען שהאסון אינו עונש על חטא","o":["טען שזה עונש על חטאי התושבים","קרא לתפילה","האשים את המלך"],"x":"בניגוד לעמדת אנשי הדת."},{"p":"27","q":"מי ערכו את האנציקלופדיה?","a":"דני דידרו וד'אלמבר","o":["וולטר ורוסו","קאנט ולוק","מונטסקייה וקאנט"],"x":"הסופר דידרו והמתמטיקאי ד'אלמבר."},{"p":"27","q":"מתי יצאה לאור האנציקלופדיה?","a":"בין 1751 ל-1772","o":["בין 1648 ל-1660","בין 1789 ל-1799","בין 1801 ל-1815"],"x":"היא יצאה לאור בצרפת לאורך כעשרים שנה."},{"p":"27","q":"איך השתמשו כותבי האנציקלופדיה בהפניות בין ערכים?","a":"כדי להביע ביקורת, למשל מנצרות לדעות קדומות","o":["כדי לחסוך בדפים","כדי לשבח את המלך","כדי לתרגם ללטינית"],"x":"ההפניות שימשו להבעת עמדות בענייני חברה ודת."},{"p":"28–29","q":"מהו משטר אבסולוטי?","a":"מלך שיש לו את כל הכוח, ואומר שקיבל אותו מאלוהים","o":["העם בוחר את השליט","יש הפרדת רשויות","הכנסייה שולטת לבד"],"x":"הוא קובע חוקים, מבצע אותם ושופט – ונותן דין וחשבון רק לאלוהים."},{"p":"28–29","q":"מה סימל ארמון ורסאי?","a":"את השלטון האבסולוטי של המלך","o":["את הדמוקרטיה","את כוח הכנסייה","את הסובלנות הדתית"],"x":"ארמון ענק שבנה לואי ה-14, ובו המלך הוא המרכז של הכל."},{"p":"28–29","q":"אילו זכויות טבעיות מנה ג'ון לוק?","a":"חיים, חירות וקניין","o":["אוכל, דיור וחינוך","הצבעה ושירות צבאי","דת ולשון"],"x":"השלטון קיים כדי לשמור עליהן."},{"p":"28–29","q":"לפי לוק, מה מותר כשהשלטון פוגע בזכויות?","a":"להתנגד לו","o":["שום דבר","רק להתפלל","רק לשלם מס"],"x":"כי השלטון לא שמר על הזכויות."},{"p":"28–29","q":"מדוע הציע מונטסקייה הפרדת רשויות?","a":"כדי שאף רשות לא תשתלט על הכל","o":["כדי לחזק את המלך","כדי לחסוך כסף","כדי שהכנסייה תשפוט"],"x":"כל רשות שומרת על השתיים האחרות, כך שלאף אחד אין את כל הכוח."},{"p":"28–29","q":"מה עושה הרשות השופטת?","a":"שופטת לפי החוק","o":["קובעת את החוקים","מנהלת את המדינה","גובה מסים"],"x":"המחוקקת קובעת, המבצעת מבצעת, השופטת שופטת."}]};
+const $ = s => document.querySelector(s);
+const film = $('#film'), talk = $('#talk'), cheer = $('#cheer'), host = $('#host'), panel = $('#panel');
+let sound = true, voice = null, run = null, pend = null, sayTok = null;
+
+/* ---- sound ---- */
+let ac;
+function tone(seq) {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    let t = ac.currentTime;
+    for (const [f, d, type] of seq) {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02); t += d * .8;
+    }
+  } catch (e) {}
+}
+const ding = () => tone([[880, .14], [1320, .28]]);
+const buzz = () => tone([[160, .35, 'sawtooth']]);
+
+function say(key, then) {
+  stopVoice();
+  if (!sound) { then && then(); return; }
+  const me = {}; pend = then || null; sayTok = me;
+  voice = new Audio('audio/' + key + '.mp3');
+  host.classList.remove('yay');
+  talk.play().catch(() => {});
+  const fin = () => { if (sayTok !== me) return; sayTok = null; pend = null; talk.pause(); then && then(); };
+  voice.onended = fin;
+  voice.play().catch(fin);
+}
+function stopVoice() { if (voice) { voice.onended = null; voice.pause(); voice = null; } talk.pause(); }
+
+/* ---- confetti ---- */
+const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], raf = 0;
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ffd23f', '#e2412f', '#21a35a', '#3a7bd5', '#ffffff'];
+  for (let i = 0; i < 120; i++) parts.push({ x: innerWidth / 2, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6, c: cols[i % 5], life: 90 });
+  if (!raf) step();
+}
+function step() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life-- > 0);
+  for (const p of parts) { p.vy += .45; p.x += p.vx; p.y += p.vy; p.r += .2; cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillRect(-5, -3, 10, 6); cx.restore(); }
+  raf = parts.length ? requestAnimationFrame(step) : 0;
+}
+
+/* ---- flow ---- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function openQuiz() {
+  film.pause();
+  $('#quiz').classList.add('on');
+  $('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  pickMode(true);
+}
+function pickMode(first) {
+  run = null; host.classList.remove('yay');
+  panel.innerHTML = `<div class="top"><span class="pill">החידון של השדרן</span></div>
+  <h2>איזה סוג שאלות?</h2>
+  <div class="modes">
+   <button class="mode" data-m="vid"><b>🎬 שאלות על הסרטון</b><span>מה ראינו בסיפור – הדמויות, הסצנות והרעיונות</span></button>
+   <button class="mode exam" data-m="exam"><b>📖 למבחן: שאלות מהספר</b><span>שאלות לפי עמודים 21–29, עם מספר העמוד לכל שאלה</span></button>
+  </div>`;
+  panel.querySelectorAll('.mode').forEach(b => b.onclick = () => start(b.dataset.m));
+  say(first ? 'hello' : 'pick');
+}
+function start(m) {
+  const pool = DATA[m].map((q, i) => ({ ...q, key: (m === 'vid' ? 'v' : 'e') + i }));
+  run = { m, qs: shuffle(pool).slice(0, 10), i: 0, res: [] };
+  say('luck', () => {});
+  setTimeout(() => show(), 50);
+}
+const ready = () => run.res.length ? Math.round(100 * run.res.filter(r => r.ok).length / run.res.length) : 0;
+function dots() { return `<div class="dots">${run.qs.map((q, k) => `<i class="${k < run.res.length ? (run.res[k].ok ? 'ok' : 'bad') : k === run.i ? 'cur' : ''}"></i>`).join('')}</div>`; }
+function show() {
+  const q = run.qs[run.i];
+  const opts = shuffle([q.a, ...q.o]);
+  panel.innerHTML = `<div class="top"><span>שאלה ${run.i + 1} מתוך ${run.qs.length}</span><span class="pill">מוכנות: ${ready()}%</span></div>
+  ${dots()}
+  ${q.p ? `<div class="ref">עמ' ${esc(q.p)} בספר</div>` : ''}
+  <h2>${esc(q.q)}</h2>
+  <div class="opts">${opts.map(o => `<button class="opt">${esc(o)}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>`;
+  panel.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b, q));
+  if (run.i > 0) say(q.key); else setTimeout(() => say(q.key), 900);
+}
+function answer(btn, q) {
+  const ok = btn.textContent === q.a;
+  panel.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (b.textContent === q.a) b.classList.add('ok'); });
+  run.res.push({ q, ok, pick: btn.textContent });
+  const fb = $('#fb');
+  const next = () => setTimeout(() => { host.classList.remove('yay'); run.i++; run.i < run.qs.length ? show() : end(); }, 700);
+  if (ok) {
+    ding(); confetti(); host.classList.add('yay'); cheer.play().catch(() => {});
+    fb.innerHTML = `✅ נכון!${q.x ? `<small>${esc(q.x)}</small>` : ''}`;
+    say('ok' + (run.res.length % 3), next);
+    host.classList.add('yay');
+  } else {
+    btn.classList.add('bad'); buzz();
+    fb.innerHTML = `❌ לא נכון. התשובה: ${esc(q.a)}${q.x ? `<small>${esc(q.x)}</small>` : ''}`;
+    say(q.key + 'w', next);
+  }
+  panel.querySelector('.dots').outerHTML = dots();
+}
+function end() {
+  const n = run.res.filter(r => r.ok).length;
+  if (n >= 7) { confetti(); host.classList.add('yay'); cheer.play().catch(() => {}); }
+  panel.innerHTML = `<div class="top"><span class="pill">סיום!</span></div>
+  ${dots()}
+  <div class="big">${ready()}%</div>
+  <h2>מוכנות למבחן: ענית נכון על ${n} מתוך ${run.qs.length}</h2>
+  <div class="bar" style="justify-content:flex-start">
+   <button class="btn" id="again">עוד סבב</button>
+   <button class="btn alt" id="other">סוג שאלות אחר</button>
+   <button class="btn ghost" id="rewatch">לצפות שוב בסרטון</button>
+  </div>
+  <h2 style="margin-top:22px">חזרה על השאלות</h2>
+  <div class="review">${run.res.map(r => `<div class="${r.ok ? 'good' : ''}">${r.ok ? '✅' : '❌'} ${esc(r.q.q)}
+   <small>התשובה הנכונה: ${esc(r.q.a)}${r.ok ? '' : ` · בחרת: ${esc(r.pick)}`}${r.q.p ? ` · עמ' ${esc(r.q.p)}` : ''}</small></div>`).join('')}</div>`;
+  $('#again').onclick = () => start(run.m);
+  $('#other').onclick = () => pickMode(false);
+  $('#rewatch').onclick = () => { stopVoice(); $('#stage').scrollIntoView({ behavior: 'smooth' }); film.currentTime = 0; film.play().catch(() => {}); };
+  say('end' + n);
+}
+
+$('#skip').onclick = openQuiz;
+film.addEventListener('ended', openQuiz);
+$('#snd').onclick = () => { sound = !sound; $('#snd').textContent = sound ? '🔊 קול: פועל' : '🔇 קול: כבוי'; if (!sound) { const p = pend; stopVoice(); pend = null; p && p(); } };
+$('#full').onclick = () => { const el = $('#quiz').classList.contains('on') ? document.documentElement : film; (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(() => {}); };
+}
+</script>
+</body>
+</html>
